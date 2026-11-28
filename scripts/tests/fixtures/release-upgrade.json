@@ -1,0 +1,1525 @@
+{
+  "balls": {
+    "poke": 1,
+    "great": 0,
+    "ultra": 0,
+    "master": 0
+  },
+  "captures": [
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 20,
+      "id": 1001,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 21,
+      "id": 1281,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 22,
+      "id": 1211,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 23,
+      "id": 1331,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 24,
+      "id": 1261,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 25,
+      "id": 1031,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 26,
+      "id": 1141,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    },
+    {
+      "ball": "poke",
+      "care": {
+        "fedAt": -300,
+        "petAt": -102,
+        "quietUntil": 0,
+        "seconds": 640
+      },
+      "caughtAt": 1234025,
+      "friendship": 27,
+      "id": 1051,
+      "personality": {
+        "preference": "ball",
+        "version": 1
+      },
+      "played": 2
+    }
+  ],
+  "daily": {
+    "board": [
+      "listen",
+      "wordpic",
+      "repeat",
+      "trace"
+    ],
+    "boardDone": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "bonusGiven": false,
+    "caught": [],
+    "date": "2026-11-24",
+    "energyEarned": 2,
+    "extraSeconds": 0,
+    "goalDone": false,
+    "heard": 0,
+    "participated": [
+      "island"
+    ],
+    "playSeconds": 0,
+    "spoken": 0,
+    "tasksCompleted": 0,
+    "words": []
+  },
+  "energy": 0,
+  "history": [],
+  "islandLiving": {
+    "furniture": [
+      "basket",
+      "table",
+      "mat",
+      "bush",
+      "stones",
+      "track"
+    ],
+    "memories": [
+      {
+        "at": 1792129112358,
+        "context": "shade",
+        "id": "b7fb6d2d-471b-4f55-962c-cca7d03767a5",
+        "kind": "rest",
+        "partners": [
+          1042
+        ]
+      },
+      {
+        "at": 1792128900190,
+        "context": "coast",
+        "id": "3e0ba936-c993-443c-bde5-67cb2ff4ad4a",
+        "kind": "rest",
+        "partners": [
+          1042,
+          1001
+        ]
+      },
+      {
+        "at": 1792128775312,
+        "context": "play",
+        "id": "57a00617-1da1-4861-aaeb-b53a0d54cba1",
+        "kind": "ball",
+        "partners": [
+          1042,
+          1061
+        ]
+      },
+      {
+        "at": 1792128601175,
+        "context": "play",
+        "id": "19cd064a-8431-433f-a9d2-583d6f1b9080",
+        "kind": "ball",
+        "partners": [
+          1042,
+          1061
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "learning": {
+    "version": 1,
+    "records": {
+      "ball": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 6,
+        "spoken": 0,
+        "attempts": 6,
+        "misses": 0,
+        "independent": 6,
+        "streak": 6,
+        "lastSeen": 1795268568402,
+        "nextReview": 1796478168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:hello-island",
+          "unit:our-turn",
+          "unit:friends-together",
+          "unit:angry-pause",
+          "unit:join-the-game",
+          "unit:tidy-together"
+        ],
+        "lastSuccessDay": "2026-11-21"
+      },
+      "book": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 4,
+        "spoken": 0,
+        "attempts": 4,
+        "misses": 0,
+        "independent": 4,
+        "streak": 4,
+        "lastSeen": 1795268568402,
+        "nextReview": 1796478168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:hello-island",
+          "unit:friends-together",
+          "unit:quiet-company",
+          "unit:tidy-together"
+        ],
+        "lastSuccessDay": "2026-11-21"
+      },
+      "hat": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1795268568402,
+        "nextReview": 1795873368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:hello-island",
+          "unit:join-the-game",
+          "unit:tidy-together"
+        ],
+        "lastSuccessDay": "2026-11-21"
+      },
+      "Hello!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793281368402,
+        "nextReview": 1793367768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:hello-island"
+        ],
+        "lastSuccessDay": "2026-10-29"
+      },
+      "red": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794750168402,
+        "nextReview": 1795009368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:color-orchard",
+          "unit:angry-pause"
+        ],
+        "lastSuccessDay": "2026-11-15"
+      },
+      "yellow": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1793713368402,
+        "nextReview": 1793972568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:color-orchard",
+          "unit:our-turn"
+        ],
+        "lastSuccessDay": "2026-11-03"
+      },
+      "green": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1795095768402,
+        "nextReview": 1795700568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:color-orchard",
+          "unit:keep-our-promise",
+          "unit:sorry-and-repair"
+        ],
+        "lastSuccessDay": "2026-11-19"
+      },
+      "Look at me!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793367768402,
+        "nextReview": 1793454168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:color-orchard"
+        ],
+        "lastSuccessDay": "2026-10-30"
+      },
+      "apple": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 4,
+        "spoken": 0,
+        "attempts": 4,
+        "misses": 0,
+        "independent": 4,
+        "streak": 4,
+        "lastSeen": 1794404568402,
+        "nextReview": 1795614168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:snack-discovery",
+          "unit:kind-words",
+          "unit:water-break",
+          "unit:apple-please"
+        ],
+        "lastSuccessDay": "2026-11-11"
+      },
+      "banana": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793454168402,
+        "nextReview": 1793540568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:snack-discovery"
+        ],
+        "lastSuccessDay": "2026-10-31"
+      },
+      "milk": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1794318168402,
+        "nextReview": 1794922968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:snack-discovery",
+          "unit:kind-words",
+          "unit:water-break"
+        ],
+        "lastSuccessDay": "2026-11-10"
+      },
+      "Yummy!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793454168402,
+        "nextReview": 1793540568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:snack-discovery"
+        ],
+        "lastSuccessDay": "2026-10-31"
+      },
+      "sun": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1794577368402,
+        "nextReview": 1795182168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:quiet-night",
+          "unit:my-feelings",
+          "unit:rest-time"
+        ],
+        "lastSuccessDay": "2026-11-13"
+      },
+      "moon": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793540568402,
+        "nextReview": 1793626968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:quiet-night"
+        ],
+        "lastSuccessDay": "2026-11-01"
+      },
+      "star": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793540568402,
+        "nextReview": 1793626968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:quiet-night"
+        ],
+        "lastSuccessDay": "2026-11-01"
+      },
+      "Good night!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793540568402,
+        "nextReview": 1793626968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:quiet-night"
+        ],
+        "lastSuccessDay": "2026-11-01"
+      },
+      "water": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 6,
+        "spoken": 0,
+        "attempts": 6,
+        "misses": 0,
+        "independent": 6,
+        "streak": 6,
+        "lastSeen": 1795095768402,
+        "nextReview": 1796305368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:garden-helper",
+          "unit:sea-discovery",
+          "unit:keep-our-promise",
+          "unit:water-break",
+          "unit:angry-pause",
+          "unit:sorry-and-repair"
+        ],
+        "lastSuccessDay": "2026-11-19"
+      },
+      "flower": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 6,
+        "spoken": 0,
+        "attempts": 6,
+        "misses": 0,
+        "independent": 6,
+        "streak": 6,
+        "lastSeen": 1795095768402,
+        "nextReview": 1796305368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:garden-helper",
+          "unit:friends-together",
+          "unit:keep-our-promise",
+          "unit:sad-cloud",
+          "unit:quiet-company",
+          "unit:sorry-and-repair"
+        ],
+        "lastSuccessDay": "2026-11-19"
+      },
+      "tree": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1794922968402,
+        "nextReview": 1795527768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:garden-helper",
+          "unit:rest-time",
+          "unit:quiet-company"
+        ],
+        "lastSuccessDay": "2026-11-17"
+      },
+      "Help, please!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793626968402,
+        "nextReview": 1793713368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:garden-helper"
+        ],
+        "lastSuccessDay": "2026-11-02"
+      },
+      "blue": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793713368402,
+        "nextReview": 1793799768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:our-turn"
+        ],
+        "lastSuccessDay": "2026-11-03"
+      },
+      "My turn!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793713368402,
+        "nextReview": 1793799768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:our-turn"
+        ],
+        "lastSuccessDay": "2026-11-03"
+      },
+      "fish": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794836568402,
+        "nextReview": 1795095768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:sea-discovery",
+          "unit:try-one-more"
+        ],
+        "lastSuccessDay": "2026-11-16"
+      },
+      "bird": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794836568402,
+        "nextReview": 1795095768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:sea-discovery",
+          "unit:try-one-more"
+        ],
+        "lastSuccessDay": "2026-11-16"
+      },
+      "Let's go!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793799768402,
+        "nextReview": 1793886168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:sea-discovery"
+        ],
+        "lastSuccessDay": "2026-11-04"
+      },
+      "cake": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794490968402,
+        "nextReview": 1794750168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:polite-snack",
+          "unit:enough-snack"
+        ],
+        "lastSuccessDay": "2026-11-12"
+      },
+      "egg": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793886168402,
+        "nextReview": 1793972568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:polite-snack"
+        ],
+        "lastSuccessDay": "2026-11-05"
+      },
+      "cookie": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794490968402,
+        "nextReview": 1794750168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:polite-snack",
+          "unit:enough-snack"
+        ],
+        "lastSuccessDay": "2026-11-12"
+      },
+      "More, please!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793886168402,
+        "nextReview": 1793972568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:polite-snack"
+        ],
+        "lastSuccessDay": "2026-11-05"
+      },
+      "cloud": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 3,
+        "spoken": 0,
+        "attempts": 3,
+        "misses": 0,
+        "independent": 3,
+        "streak": 3,
+        "lastSeen": 1794663768402,
+        "nextReview": 1795268568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:my-feelings",
+          "unit:rest-time",
+          "unit:sad-cloud"
+        ],
+        "lastSuccessDay": "2026-11-14"
+      },
+      "rainbow": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794663768402,
+        "nextReview": 1794922968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:my-feelings",
+          "unit:sad-cloud"
+        ],
+        "lastSuccessDay": "2026-11-14"
+      },
+      "I'm happy!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1793972568402,
+        "nextReview": 1794058968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:my-feelings"
+        ],
+        "lastSuccessDay": "2026-11-06"
+      },
+      "strawberry": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 2,
+        "spoken": 0,
+        "attempts": 2,
+        "misses": 0,
+        "independent": 2,
+        "streak": 2,
+        "lastSeen": 1794490968402,
+        "nextReview": 1794750168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:kind-words",
+          "unit:enough-snack"
+        ],
+        "lastSuccessDay": "2026-11-12"
+      },
+      "Thank you!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794058968402,
+        "nextReview": 1794145368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:kind-words"
+        ],
+        "lastSuccessDay": "2026-11-07"
+      },
+      "Let's play!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794145368402,
+        "nextReview": 1794231768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:friends-together"
+        ],
+        "lastSuccessDay": "2026-11-08"
+      },
+      "All done!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794231768402,
+        "nextReview": 1794318168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:keep-our-promise"
+        ],
+        "lastSuccessDay": "2026-11-09"
+      },
+      "I'm thirsty.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794318168402,
+        "nextReview": 1794404568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:water-break"
+        ],
+        "lastSuccessDay": "2026-11-10"
+      },
+      "grapes": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794404568402,
+        "nextReview": 1794490968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:apple-please"
+        ],
+        "lastSuccessDay": "2026-11-11"
+      },
+      "watermelon": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794404568402,
+        "nextReview": 1794490968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:apple-please"
+        ],
+        "lastSuccessDay": "2026-11-11"
+      },
+      "Can I have an apple, please?": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794404568402,
+        "nextReview": 1794490968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:apple-please"
+        ],
+        "lastSuccessDay": "2026-11-11"
+      },
+      "No, thank you.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794490968402,
+        "nextReview": 1794577368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:enough-snack"
+        ],
+        "lastSuccessDay": "2026-11-12"
+      },
+      "I need a rest.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794577368402,
+        "nextReview": 1794663768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:rest-time"
+        ],
+        "lastSuccessDay": "2026-11-13"
+      },
+      "I feel sad.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794663768402,
+        "nextReview": 1794750168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:sad-cloud"
+        ],
+        "lastSuccessDay": "2026-11-14"
+      },
+      "I feel angry.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794750168402,
+        "nextReview": 1794836568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:angry-pause"
+        ],
+        "lastSuccessDay": "2026-11-15"
+      },
+      "turtle": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794836568402,
+        "nextReview": 1794922968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:try-one-more"
+        ],
+        "lastSuccessDay": "2026-11-16"
+      },
+      "Let's try again!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794836568402,
+        "nextReview": 1794922968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:try-one-more"
+        ],
+        "lastSuccessDay": "2026-11-16"
+      },
+      "Stay with me, please.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1794922968402,
+        "nextReview": 1795009368402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:quiet-company"
+        ],
+        "lastSuccessDay": "2026-11-17"
+      },
+      "balloon": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795009368402,
+        "nextReview": 1795095768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:join-the-game"
+        ],
+        "lastSuccessDay": "2026-11-18"
+      },
+      "May I join you?": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795009368402,
+        "nextReview": 1795095768402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:join-the-game"
+        ],
+        "lastSuccessDay": "2026-11-18"
+      },
+      "Sorry.": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795095768402,
+        "nextReview": 1795182168402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:sorry-and-repair"
+        ],
+        "lastSuccessDay": "2026-11-19"
+      },
+      "purple": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795182168402,
+        "nextReview": 1795268568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:your-turn-now"
+        ],
+        "lastSuccessDay": "2026-11-20"
+      },
+      "orange": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795182168402,
+        "nextReview": 1795268568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:your-turn-now"
+        ],
+        "lastSuccessDay": "2026-11-20"
+      },
+      "pink": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795182168402,
+        "nextReview": 1795268568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:your-turn-now"
+        ],
+        "lastSuccessDay": "2026-11-20"
+      },
+      "Your turn!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795182168402,
+        "nextReview": 1795268568402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:your-turn-now"
+        ],
+        "lastSuccessDay": "2026-11-20"
+      },
+      "Let's tidy up!": {
+        "evidenceVersion": 2,
+        "supported": 0,
+        "actions": 0,
+        "seen": 1,
+        "spoken": 0,
+        "attempts": 1,
+        "misses": 0,
+        "independent": 1,
+        "streak": 1,
+        "lastSeen": 1795268568402,
+        "nextReview": 1795354968402,
+        "needsPractice": false,
+        "saved": false,
+        "contexts": [
+          "unit:tidy-together"
+        ],
+        "lastSuccessDay": "2026-11-21"
+      }
+    },
+    "units": {
+      "hello-island": {
+        "round": 4,
+        "completedAt": 1793281368402,
+        "encounteredAt": 1793284968402
+      },
+      "color-orchard": {
+        "round": 4,
+        "completedAt": 1793367768402,
+        "encounteredAt": 1793371368402
+      },
+      "snack-discovery": {
+        "round": 4,
+        "completedAt": 1793454168402,
+        "encounteredAt": 1793457768402
+      },
+      "quiet-night": {
+        "round": 4,
+        "completedAt": 1793540568402,
+        "encounteredAt": 1793544168402
+      },
+      "garden-helper": {
+        "round": 4,
+        "completedAt": 1793626968402,
+        "encounteredAt": 1793630568402
+      },
+      "our-turn": {
+        "round": 4,
+        "completedAt": 1793713368402,
+        "encounteredAt": 1793716968402
+      },
+      "sea-discovery": {
+        "round": 4,
+        "completedAt": 1793799768402,
+        "encounteredAt": 1793803368402
+      },
+      "polite-snack": {
+        "round": 4,
+        "completedAt": 1793886168402,
+        "encounteredAt": 1793889768402
+      },
+      "my-feelings": {
+        "round": 4,
+        "completedAt": 1793972568402,
+        "encounteredAt": 1793976168402
+      },
+      "kind-words": {
+        "round": 4,
+        "completedAt": 1794058968402,
+        "encounteredAt": 1794062568402
+      },
+      "friends-together": {
+        "round": 4,
+        "completedAt": 1794145368402,
+        "encounteredAt": 1794148968402
+      },
+      "keep-our-promise": {
+        "round": 4,
+        "completedAt": 1794231768402,
+        "encounteredAt": 1794235368402
+      },
+      "water-break": {
+        "round": 5,
+        "completedAt": 1794318168402,
+        "encounteredAt": 1794321768402
+      },
+      "apple-please": {
+        "round": 5,
+        "completedAt": 1794404568402,
+        "encounteredAt": 1794408168402
+      },
+      "enough-snack": {
+        "round": 5,
+        "completedAt": 1794490968402,
+        "encounteredAt": 1794494568402
+      },
+      "rest-time": {
+        "round": 5,
+        "completedAt": 1794577368402,
+        "encounteredAt": 1794580968402
+      },
+      "sad-cloud": {
+        "round": 5,
+        "completedAt": 1794663768402,
+        "encounteredAt": 1794667368402
+      },
+      "angry-pause": {
+        "round": 5,
+        "completedAt": 1794750168402,
+        "encounteredAt": 1794753768402
+      },
+      "try-one-more": {
+        "round": 5,
+        "completedAt": 1794836568402,
+        "encounteredAt": 1794840168402
+      },
+      "quiet-company": {
+        "round": 5,
+        "completedAt": 1794922968402,
+        "encounteredAt": 1794926568402
+      },
+      "join-the-game": {
+        "round": 5,
+        "completedAt": 1795009368402,
+        "encounteredAt": 1795012968402
+      },
+      "sorry-and-repair": {
+        "round": 5,
+        "completedAt": 1795095768402,
+        "encounteredAt": 1795099368402
+      },
+      "your-turn-now": {
+        "round": 5,
+        "completedAt": 1795182168402,
+        "encounteredAt": 1795185768402
+      },
+      "tidy-together": {
+        "round": 5,
+        "completedAt": 1795268568402
+      }
+    },
+    "activeUnit": "tidy-together"
+  },
+  "participation": {
+    "days": 0,
+    "gifts": 0,
+    "lastDate": "",
+    "version": 1
+  },
+  "settings": {
+    "ambientEnglish": "off",
+    "dailyMinutes": 60,
+    "favorites": [
+      1042
+    ],
+    "level": 1,
+    "speechRate": 1,
+    "tasksPerDay": 4
+  },
+  "streak": {
+    "count": 0,
+    "lastDate": ""
+  },
+  "trainer": {
+    "name": "测试小朋友",
+    "avatar": "avatar-red",
+    "createdAt": 1720000000000
+  },
+  "version": 1,
+  "wordStats": {
+    "I need a rest.": {
+      "correct": 0,
+      "heard": 2,
+      "spoken": 0
+    },
+    "My turn!": {
+      "correct": 0,
+      "heard": 4,
+      "spoken": 0
+    },
+    "Your turn!": {
+      "correct": 0,
+      "heard": 4,
+      "spoken": 0
+    }
+  },
+  "path": {
+    "version": 1,
+    "friends": {},
+    "seen": [],
+    "energyMigrated": true
+  },
+  "islandTraces": {
+    "hello-island": 1793284968402,
+    "color-orchard": 1793371368402,
+    "snack-discovery": 1793457768402,
+    "quiet-night": 1793544168402,
+    "garden-helper": 1793630568402,
+    "our-turn": 1793716968402,
+    "sea-discovery": 1793803368402,
+    "polite-snack": 1793889768402,
+    "my-feelings": 1793976168402,
+    "kind-words": 1794062568402,
+    "friends-together": 1794148968402,
+    "keep-our-promise": 1794235368402,
+    "water-break": 1794321768402,
+    "apple-please": 1794408168402,
+    "enough-snack": 1794494568402,
+    "rest-time": 1794580968402,
+    "sad-cloud": 1794667368402,
+    "angry-pause": 1794753768402,
+    "try-one-more": 1794840168402,
+    "quiet-company": 1794926568402,
+    "join-the-game": 1795012968402,
+    "sorry-and-repair": 1795099368402,
+    "your-turn-now": 1795185768402
+  },
+  "dex": [
+    1001,
+    1281,
+    1211,
+    1331,
+    1261,
+    1031,
+    1141,
+    1051
+  ]
+}

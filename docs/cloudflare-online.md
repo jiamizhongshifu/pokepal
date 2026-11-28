@@ -14,13 +14,21 @@ npm run preview:online
 npm run release:publish
 ```
 
-`release:prepare` 只进行只读线上核对和本地产物准备，不发布。`release:publish` 会再次准备、确认工作区与提交未变化后上传；仍需单独验证线上版本、资源与用户流程。回退演练见 [试用操作手册](trial/operations-and-device-checks.md)。
+`release:prepare` 只进行只读线上核对和本地产物准备，不发布。`release:publish` 会再次准备、确认工作区与提交未变化后上传，并自动运行旧存档升级验收。回退演练见 [试用操作手册](trial/operations-and-device-checks.md)。
 
 环境：Node、项目依赖、`cwebp`（macOS 可通过 Homebrew 安装）。使用现有 `public/voice/manifest.json` 及其指向的火山 MP3，不调用收费生音接口。新台词仍须先按照家庭版既有流程生成并验证。
 
 构建先生成 `.build/online-时间戳`，通过测试、类型检查、Vite 构建和完整资源校验后才切换 `dist-online`。上一份 online 产物移到 `.build/online-previous-时间戳`（只留最近两份），可以用于回滚；不会修改 `dist`。每次 `release:publish` 成功后，这次上线的产物另存为 `.build/online-previous-production-current`，不受构建清理影响，下一次发布靠它保留旧页面仍要加载的文件。不要向公网发布仓库根目录、`.build`、`certs` 或完整 `public/voice`。
 
 初次试运行使用 **Cloudflare Pages 静态托管**，包含模型、图片及约 4,096 个小语音包，约 6,100 个文件，低于 Pages 免费文件数限制。它无需 R2 或每次资源请求调用 Worker。与评估中的 R2 拆分方案相比，这一步减少了首轮验证所需的基础设施；大规模发布或区域分发时仍可迁移资源。
+
+## 发布时的旧存档验收
+
+发布机使用 Chrome 和 Python 3 的 Playwright 包。上传前，`release:publish` 在独立浏览器资料中打开当前正式版，通过家长中心导入仓库里的合成旧存档，记录学习进度、伙伴和路线星数，再断网确认缓存可以打开旧版。若这一步失败，命令在上传前退出。
+
+上传后，命令等待正式网址返回本次版本，让载入旧缓存的浏览器恢复联网。页面必须自行打开新版入口。随后逐字段比对旧存档、核对家长页的路线星数，再进入「小游戏 → 听一听」重播题目。验收要求英文录音完整播放、有声音，且录音内容与网页实际读取的配音包一致。
+
+每次发布的验收目录会打印在终端，位于 `.build/release-upgrades/`。若上传成功后验收失败，网站已更新，命令以失败退出。保留该目录，在本次版本仍在线时运行 `npm run release:verify-upgrade -- <验收目录>` 即可单独复测。每次复测复制原始旧缓存，并独立保存结果与截图。
 
 ## 下载和更新行为
 
