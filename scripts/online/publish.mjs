@@ -2,6 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
+import {runUpgrade} from './upgrade/run.mjs';
 import {prepareRelease} from './release-prepare.mjs';
 
 const git = args => execFileSync('git', args, {encoding: 'utf8'}).trim();
@@ -14,7 +15,7 @@ const runs = '.build/release-upgrades';
 mkdirSync(runs, {recursive: true});
 const evidence = mkdtempSync(join(runs, 'run-'));
 console.log('升级验收目录', evidence);
-run('python3', ['scripts/online/upgrade/check.py', 'prepare', evidence, receipt]);
+runUpgrade('prepare', evidence, receipt);
 
 if (git(['status', '--porcelain']) || git(['rev-parse', 'HEAD']) !== commit) throw new Error('Source changed during preparation.');
 const planned = JSON.parse(readFileSync(receipt, 'utf8')).candidate;
@@ -30,5 +31,5 @@ console.log('网页已上传。仅重跑线上升级验收可执行 npm run rele
 const kept = '.build/online-previous-production-current';
 rmSync(kept, {recursive: true, force: true});
 cpSync('dist-online', kept, {recursive: true});
-run('python3', ['scripts/online/upgrade/check.py', 'verify', evidence]);
+runUpgrade('verify', evidence);
 console.log('线上验收通过：旧存档可升级，小游戏配音完整，回到学习路线换版后保留本局进度和复习星星。');

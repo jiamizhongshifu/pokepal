@@ -17,7 +17,7 @@
     "preview:usb": "NO_SSL=1 vite preview --host 127.0.0.1 --port 4188 --strictPort",
     "build:online": "node scripts/online/build.mjs",
     "release:prepare": "node scripts/online/release-prepare.mjs",
-    "release:verify-upgrade": "python3 scripts/online/upgrade/check.py verify",
+    "release:verify-upgrade": "node scripts/online/upgrade/run.mjs verify",
     "release:publish": "node scripts/online/publish.mjs",
     "preview:online": "NO_SSL=1 vite preview --mode online --host 127.0.0.1 --port 4190 --strictPort",
     "test": "node scripts/run-tests.mjs",

@@ -1,6 +1,7 @@
 """Prepare a returning family's browser on the previous release, then verify its automatic upgrade."""
 import argparse
 import json
+import inspect
 import re
 import shutil
 import tempfile
@@ -10,6 +11,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import Error as BrowserError, sync_playwright
 
+from background import background_browser
 from active_game import daily_result, play_pending
 from gameplay import play_minigame, progress, read_save, require
 
@@ -128,11 +130,13 @@ def open_cached_previous(context, page, baseline):
     require(page.evaluate("() => !!navigator.serviceWorker.controller"), "断网重开时旧版缓存未接管页面。")
 
 
-def verify_attempt(engine, directory, attempt, baseline, navigations, errors, activity):
+def verify_attempt(engine, directory, attempt, baseline, navigations, errors, activity, away_seconds=None):
     # Chrome consumes the old cache during the upgrade. Keep the baseline intact for a repeat run.
     with tempfile.TemporaryDirectory() as temp:
         profile = shutil.copytree(directory / "previous-profile", Path(temp) / "profile")
-        with engine.chromium.launch_persistent_context(profile, **CHROME) as context:
+        launch = (background_browser(engine, profile) if away_seconds is not None
+                  else engine.chromium.launch_persistent_context(profile, **CHROME))
+        with launch as context:
             context.add_init_script(path=HERE / "observe-voice.browser.js")
             page = context.pages[0]
             responses = []
@@ -145,7 +149,7 @@ def verify_attempt(engine, directory, attempt, baseline, navigations, errors, ac
             if activity == "returning":
                 context.set_offline(False)
             else:
-                expected, details = play_pending(context, page, baseline, responses, activity, attempt)
+                expected, details = play_pending(context, page, baseline, responses, activity, attempt, away_seconds)
                 write(attempt / "settled.json", {"progress": expected, **details})
             page.locator(f'script[src="{baseline["candidateEntry"]}"]').wait_for(state="attached", timeout=90000)
             page.locator(".start-go").wait_for()
@@ -196,11 +200,17 @@ def verify(engine, directory):
             wait_for_candidate(api, baseline)
         finally:
             api.dispose()
-        for activity, label in (("returning", "重新打开"), ("practice", "小游戏中更新"), ("review", "复习中更新")):
+        journeys = (
+            ("returning", "重新打开", None), ("practice", "小游戏中更新", None), ("review", "复习中更新", None),
+            ("practice", "小游戏切回", 6), ("practice", "小游戏长时间切回", 11 * 60),
+            ("review", "复习长时间切回", 11 * 60),
+        )
+        for game, label, away_seconds in journeys:
+            activity = game if away_seconds is None else f"{game}-background-{away_seconds}s"
             target = attempt if activity == "returning" else attempt / activity
             target.mkdir(exist_ok=True)
             navigations, errors = [], []
-            result = verify_attempt(engine, directory, target, baseline, navigations, errors, activity)
+            result = verify_attempt(engine, directory, target, baseline, navigations, errors, game, away_seconds)
             reports[activity] = result
             if activity != "returning":
                 write(target / "passed.json", result)
@@ -221,6 +231,8 @@ def main():
     commands.add_parser("verify").add_argument("directory", type=Path)
     args = parser.parse_args()
     with sync_playwright() as engine:
+        require('no_defaults' in inspect.signature(engine.chromium.connect_over_cdp).parameters,
+                '后台切换验收需要支持 no_defaults 的 Playwright。请按 docs/cloudflare-online.md 安装发布环境。')
         if args.command == "prepare":
             prepare(engine, args.directory, args.receipt)
         else:

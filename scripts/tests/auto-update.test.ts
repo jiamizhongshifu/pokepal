@@ -31,7 +31,7 @@ test('the update entry is recognised with or without .html, and nothing else is'
  for(const p of ['/','/privacy/','/release.json','/release-recovery.html'])assert.equal(isUpdateEntry(p),false,p);
 });
 
-import {createAutoUpdate,type UpdateEnv} from '../../src/lib/autoUpdate';
+import {createAutoUpdate,settledOnReturn,type UpdateEnv} from '../../src/lib/autoUpdate';
 const fakeEnv=(over:Partial<UpdateEnv>={})=>{const st={mark:null as string|null,opened:0,notes:[] as string[]};const env:UpdateEnv={check:async()=>({id:'B',changed:true}),read:()=>st.mark,write:id=>{st.mark=id;},note:n=>{st.notes.push(n);},hidden:()=>false,online:()=>true,now:()=>0,open:()=>{st.opened++;},...over};return {st,env};};
 test('a failed save leaves the release waiting, and it opens at the next quiet moment',async()=>{
  const {st,env}=fakeEnv();let fail=true;
@@ -54,7 +54,7 @@ test('the same release never opens twice in a tab, and a busy moment waits',asyn
  await w.check();assert.equal(b.st.opened,0);safe=true;w.changed();await new Promise(r=>setTimeout(r,0));assert.equal(b.st.opened,1);
 });
 
-test('back after a long break, the release opens on any settled screen, but only in the first minute',async()=>{
+test('back after a long break, the release opens on an eligible settled screen, but only in the first minute',async()=>{
  const {AWAY_MS,RESUME_WINDOW_MS,freshStart}=await import('../../src/lib/autoUpdate');
  assert.equal(freshStart(AWAY_MS-1),false);assert.equal(freshStart(AWAY_MS),true);
  let now=0,settled=true;const {st,env}=fakeEnv({now:()=>now});
@@ -63,7 +63,7 @@ test('back after a long break, the release opens on any settled screen, but only
  u.resume(5*60*1000);await u.open();assert.equal(st.opened,0,'a short break is not a fresh start');
  u.resume(AWAY_MS);settled=false;await u.open();assert.equal(st.opened,0,'not while saving');
  now=RESUME_WINDOW_MS+1;settled=true;await u.open();assert.equal(st.opened,0,'the fresh-start minute has passed');
- u.resume(AWAY_MS+1);await u.open();assert.equal(st.opened,1,'back after a long break: opens wherever the child is');
+ u.resume(AWAY_MS+1);await u.open();assert.equal(st.opened,1,'back after a long break: opens on the eligible screen');
 });
 test('without a settled check, a long break changes nothing (quiet moments only)',async()=>{
  const {AWAY_MS}=await import('../../src/lib/autoUpdate');
@@ -83,4 +83,18 @@ test('browse-only screens count as quiet moments, and forced or failed checks do
  await u.check();assert.equal(calls,2,'regular check respects cooldown');
  await u.check(true);assert.equal(calls,3,'forced check bypasses cooldown on SW activation or return');
  assert.equal(st.opened,1);
+});
+
+test('returning to a game or review waits through settlement until the path is visible',async()=>{
+ const {AWAY_MS}=await import('../../src/lib/autoUpdate');
+ for(const entry of ['task','review']){
+  let name=entry,hidden=true;
+  const state=()=>({loaded:true,saveBusy:false,saveIssue:null,screen:{name},hasTrainer:true});
+  const {env,st}=fakeEnv({hidden:()=>hidden});
+  const u=createAutoUpdate({isSafe:()=>quietMoment(state()),isSettled:()=>settledOnReturn(state()),beforeOpen:async()=>{},env});
+  hidden=false;u.resume(AWAY_MS);await u.check(true);assert.equal(st.opened,0,entry);
+  name='practice';await u.open();assert.equal(st.opened,0,'game selection after the result');
+  name='home';hidden=true;await u.open();assert.equal(st.opened,0,'hidden tab');
+  hidden=false;await u.open();assert.equal(st.opened,1,'visible path');
+ }
 });

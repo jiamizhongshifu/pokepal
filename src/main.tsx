@@ -12,7 +12,7 @@ import { installViewportSizing } from "./lib/viewport";
 import { flushPendingSave, useGame } from "./store";
 import { preloadCreatureImages } from "./lib/imageCache";
 import { setupNative } from "./lib/native";
-import { installAutoUpdate, quietMoment, restoreEntryAddress } from "./lib/autoUpdate";
+import { installAutoUpdate, quietMoment, settledOnReturn, restoreEntryAddress } from "./lib/autoUpdate";
 
 // Only fixed page names enter analytics; no save fields or lesson IDs leave the app.
 const stopAnalytics=initializeAnalytics();
@@ -36,11 +36,14 @@ preloadCreatureImages();
 setupNative();
 // The web build opens a newer release by itself at a quiet moment, so returning families need no manual update.
 restoreEntryAddress();
+function updateState() {
+  const { loaded, saveBusy, saveIssue, screen, save } = useGame.getState();
+  return { loaded, saveBusy, saveIssue, screen, hasTrainer: !!save.trainer };
+}
 if (import.meta.env.VITE_ONLINE && !import.meta.env.DEV) installAutoUpdate({
   loadedBuild: import.meta.env.VITE_APP_BUILD_ID,
-  isSafe: () => { const g = useGame.getState(); return quietMoment({ loaded: g.loaded, saveBusy: g.saveBusy, saveIssue: g.saveIssue, screen: g.screen, hasTrainer: !!g.save.trainer }); },
-  // Back after a long break, any screen will do once the save is safely written (a new family still setting up excepted).
-  isSettled: () => { const g = useGame.getState(); return !g.loaded || (!g.saveBusy && !g.saveIssue && !!g.save.trainer); },
+  isSafe: () => quietMoment(updateState()),
+  isSettled: () => settledOnReturn(updateState()),
   subscribe: listener => useGame.subscribe(listener),
   beforeOpen: flushPendingSave,
 });

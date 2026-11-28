@@ -56,7 +56,7 @@ def play_minigame(page, responses):
     return completed_voice(page, responses)
 
 
-def completed_voice(page, responses, final_prompt=None):
+def completed_voice(page, responses, final_prompt=None, during_update=True):
     # Match an actual completed English utterance to its byte range in a real fetched recording pack.
     recordings = {}
     indexes, packs = {}, {}
@@ -83,7 +83,7 @@ def completed_voice(page, responses, final_prompt=None):
         if final_prompt is None and matched:
             return matched[0]
         for word in matched:
-            if word["duringUpdate"]:
+            if not during_update or word["duringUpdate"]:
                 for instruction in matched:
                     if instruction["started"] >= word["ended"] and instruction["line"] == f"en|{final_prompt}":
                         return {**word, "instruction": instruction}
