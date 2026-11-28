@@ -129,8 +129,12 @@ function ListenRound({ round, idx, total, onNext, noteWord }: { round: Round; id
   const active = useRef(true);
   const missed=useRef(false),heard=useRef(false);
   const [help,setHelp]=useState(false);
-  const hear=useEvent(async(withHelp:boolean=help)=>{const ok=await ask(round,()=>active.current,withHelp);if(ok&&active.current)heard.current=true;});
   const introTimer = useRef<ReturnType<typeof setTimeout>>();
+  const hear=useEvent(async(withHelp:boolean=help)=>{
+    clearTimeout(introTimer.current);
+    const ok=await ask(round,()=>active.current,withHelp);
+    if(ok&&active.current)heard.current=true;
+  });
   useEffect(() => {
     active.current = true;
     introTimer.current = setTimeout(() => hear(), 300);

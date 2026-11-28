@@ -55,7 +55,10 @@ export function TraceTask({ onFinish, excluded=[] }: { onFinish: (letter:string)
   const [hint,setHint] = useState(''), [reduced,setReduced] = useState(false);
   const introTimer=useRef<ReturnType<typeof setTimeout>>();
   const shown = demo ?? step;
-  const intro = useEvent(() => say(...bi(...traceIntro(item))));
+  const intro = useEvent(() => {
+    clearTimeout(introTimer.current);
+    return say(...bi(...traceIntro(item)));
+  });
 
   useEffect(() => {
     alive.current=true;

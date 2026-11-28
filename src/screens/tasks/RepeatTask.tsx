@@ -52,7 +52,9 @@ function SayRound({ buddy, phrase, idx, total, onNext, onSpoken }: { buddy: Crea
   const [modelHeard,setModelHeard]=useState(false);
   const [busy, setBusy] = useState(false);
 
+  const introTimer = useRef<ReturnType<typeof setTimeout>>();
   const model = useEvent(async () => {
+    clearTimeout(introTimer.current);
     const ticket=++run.current;
     setReady(false);
     // 示范两遍（英文）→ 中文意思 → Your turn!
@@ -62,8 +64,8 @@ function SayRound({ buddy, phrase, idx, total, onNext, onSpoken }: { buddy: Crea
   });
   useEffect(() => {
     const runs=run;active.current=true;
-    const t = setTimeout(model, 300);
-    return () => { active.current=false;runs.current++;clearTimeout(t); stopSpeech(); };
+    introTimer.current = setTimeout(model, 300);
+    return () => { active.current=false;runs.current++;clearTimeout(introTimer.current); stopSpeech(); };
   }, [model]);
 
   const onResult = async (r: RecordResult) => {

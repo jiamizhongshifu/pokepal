@@ -44,9 +44,13 @@ function PicRound({ round, idx, total, onNext, noteWord }: { round: Round; idx: 
   const [help,setHelp]=useState(false);
   const bilingual = () => (useGame.getState().save.settings.englishMode ?? "bilingual") === "bilingual";
   // 先英文（Apple! Find the apple!）→ 中文提示 → 再说一遍指令
-  const ask = useEvent(async (withHelp:boolean=help) => {const ok=await say(...askParts(picAsk(t),withHelp));if(ok&&active.current){heard.current=true;noteWord(t.en,'heard');}});
   const active = useRef(true);
   const introTimer = useRef<ReturnType<typeof setTimeout>>();
+  const ask = useEvent(async (withHelp:boolean=help) => {
+    clearTimeout(introTimer.current);
+    const ok=await say(...askParts(picAsk(t),withHelp));
+    if(ok&&active.current){heard.current=true;noteWord(t.en,'heard');}
+  });
   useEffect(() => {
     active.current = true;
     introTimer.current = setTimeout(()=>ask(), 300);
