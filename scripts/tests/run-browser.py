@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from release_voice import check_release_voice
+
 CASES = Path(__file__).resolve().parent
 EMPTY_PROFILE = {"save-commit", "trainer-commit", "diary-restore"}
 
@@ -40,6 +42,8 @@ def main():
     cases = sorted([*CASES.glob("*.browser.js"), *CASES.glob("*.browser.html")])
     with sync_playwright() as engine:
         with engine.chromium.launch(channel="chrome") as browser:
+            print("release_voice.py", flush=True)
+            check_release_voice(browser, url)
             for case in cases:
                 print(case.name, flush=True)
                 run_case(browser, url, case)

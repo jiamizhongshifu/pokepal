@@ -13,7 +13,7 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 
 from background import background_browser
 from active_game import daily_result, play_pending
-from gameplay import play_minigame, progress, read_save, require
+from gameplay import VoicePlaybackError, play_minigame, progress, read_save, require
 
 HERE = Path(__file__).resolve().parent
 FIXTURE = HERE.parents[1] / "tests/fixtures/release-upgrade.json"
@@ -218,7 +218,10 @@ def verify(engine, directory):
         # Keep the original summary fields. A release passes only after all journeys finish.
         write(attempt / "passed.json", {**reports["returning"], "scenarios": reports})
     except Exception as error:
-        write(attempt / "failure.json", dict(activity=activity, error=str(error), navigation=navigations, pageErrors=errors))
+        failure = dict(activity=activity, error=str(error), navigation=navigations, pageErrors=errors)
+        if isinstance(error, VoicePlaybackError):
+            failure["voice"] = error.evidence
+        write(attempt / "failure.json", failure)
         raise
 
 

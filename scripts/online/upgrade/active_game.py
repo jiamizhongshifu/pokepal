@@ -49,15 +49,15 @@ def answer_round(page, index, total):
     prompt = page.locator(".listen-round h1").inner_text()
     done = page.get_by_role("button", name="再选一个小游戏")
 
-    def answer():
-        if not group.count() or done.is_visible():
-            return True
-        choices = page.locator(".listen-round .choice:enabled:not(.eliminated)")
-        if choices.count():
-            choices.first.press("Enter")
-        return False
-
-    until(page, answer, f"小游戏第 {index} 题未能正常结算。")
+    # Keep the original buttons: a locator for any enabled choice can resolve to the next round.
+    choices = page.locator(".listen-round .choice").element_handles()
+    require(choices, f"小游戏第 {index} 题没有选项。")
+    for choice in choices:
+        choice.press("Enter")
+        page.wait_for_function("b => !b.isConnected || b.matches('.right, .eliminated')", arg=choice)
+        if not choice.evaluate("b => b.matches('.eliminated')"):
+            break
+    until(page, lambda: not group.count() or done.is_visible(), f"小游戏第 {index} 题未能正常结算。")
     return prompt
 
 
@@ -129,14 +129,21 @@ def play_pending(context, page, baseline, responses, activity, evidence, away_se
                     "完成当前题目前就已自动换版。")
             return pending(page)
         until(page, ready_on_question, "回到当前题目后未发现新版。", 40)
+    def require_original():
+        current = question(page, selector)[1]
+        require(original.evaluate("el => el.isConnected") and current == first,
+                f"当前题目已改变：预期 {first}，实际 {current}。")
+
+    require_original()
     if activity == 'practice':
-        page.locator(".listen-round").get_by_role("button", name="再听一次", exact=True).click()
+        replay = original.query_selector("button.replay")
+        require(replay and replay.is_enabled(), f"重听前题目已作答：{first}")
+        replay.click()
         details['voice'] = completed_voice(page, responses, final_prompt=first['prompt'], during_update=overlap)
     if overlap:
         details['manifestDelivered'] = page.evaluate("() => window.__releaseTiming.delivered")
         until(page, lambda: pending(page), "题目进行中未观察到新版准备就绪。", 40)
-    require(original.evaluate("el => el.isConnected") and question(page, selector)[1] == first,
-            "更新准备期间题目被替换、选项改变或题号跳转。")
+    require_original()
     page.screenshot(path=evidence/'pending.png')
 
     if activity == 'practice':

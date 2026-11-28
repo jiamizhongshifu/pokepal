@@ -56,10 +56,17 @@ def play_minigame(page, responses):
     return completed_voice(page, responses)
 
 
+class VoicePlaybackError(RuntimeError):
+    def __init__(self, message, expected, current, events):
+        super().__init__(message)
+        self.evidence = {"expectedPrompt": expected, "currentPrompt": current, "events": events}
+
+
 def completed_voice(page, responses, final_prompt=None, during_update=True):
     # Match an actual completed English utterance to its byte range in a real fetched recording pack.
     recordings = {}
     indexes, packs = {}, {}
+    events, current = [], None
     deadline = time.monotonic() + 45
     while time.monotonic() < deadline:
         while responses:
@@ -77,15 +84,25 @@ def completed_voice(page, responses, final_prompt=None, during_update=True):
                     if len(data) == length:
                         recordings[hashlib.sha256(data).hexdigest()] = key
                 del indexes[key]
-        matched = [{**event, "line": recordings[event["digest"]]}
-                   for event in page.evaluate("() => window.__releaseVoiceEvents")
-                   if event["digest"] in recordings]
+        events = [{**event, "line": recordings.get(event.get("digest"))}
+                  for event in page.evaluate("() => window.__releaseVoiceEvents")]
+        headings = page.locator(".listen-round h1 [lang=en]").all_text_contents()
+        current = headings[0] if headings else None
+        if final_prompt is not None and current != final_prompt:
+            raise VoicePlaybackError(f"点播期间题目已从 {final_prompt} 变为 {current}。", final_prompt, current, events)
+        for event in events:
+            if event["line"] and event["status"] == "incomplete":
+                raise VoicePlaybackError(f"英文录音未完整播放：{event['line']} ({event['reason']})",
+                                         final_prompt, current, events)
+        matched = [event for event in events if event["line"] and event["status"] == "complete"]
         if final_prompt is None and matched:
             return matched[0]
+        instruction_key = f"en|{final_prompt}"
         for word in matched:
-            if not during_update or word["duringUpdate"]:
+            if word["line"] != instruction_key and (not during_update or word["duringUpdate"]):
                 for instruction in matched:
-                    if instruction["started"] >= word["ended"] and instruction["line"] == f"en|{final_prompt}":
+                    if instruction["started"] >= word["ended"] and instruction["line"] == instruction_key:
                         return {**word, "instruction": instruction}
         page.wait_for_timeout(150)
-    raise RuntimeError("点播后没有完整播出与线上配音包匹配的英文录音。")
+    raise VoicePlaybackError("未确认完整英文配音，请检查录音是否启动、自然结束，以及是否匹配线上配音包。",
+                            final_prompt, current, events)
