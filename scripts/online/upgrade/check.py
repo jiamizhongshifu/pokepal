@@ -1,6 +1,5 @@
 """Prepare a returning family's browser on the previous release, then verify its automatic upgrade."""
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -10,6 +9,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import Error as BrowserError, sync_playwright
+
+from active_game import daily_result, play_pending
+from gameplay import play_minigame, progress, read_save, require
 
 HERE = Path(__file__).resolve().parent
 FIXTURE = HERE.parents[1] / "tests/fixtures/release-upgrade.json"
@@ -22,11 +24,6 @@ def read(path):
 
 def write(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-def require(condition, message):
-    if not condition:
-        raise RuntimeError(message)
 
 
 def artifact_entry(directory, release):
@@ -73,29 +70,6 @@ def open_parent(page):
         keypad.get_by_role("button", name=digit, exact=True).click()
     keypad.get_by_role("button", name="确定").click()
     page.locator(".parent-path-summary").wait_for()
-
-
-def progress(page):
-    # Read the durable save, independently of the React state displayed in the report.
-    saved = page.evaluate("""async () => {
-      const db = await new Promise((resolve, reject) => {
-        const request = indexedDB.open('pokepal');
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      try {
-        return await new Promise((resolve, reject) => {
-          const row = db.transaction('kv').objectStore('kv').get('save');
-          row.onsuccess = () => resolve(row.result?.value);
-          row.onerror = () => reject(row.error);
-        });
-      } finally { db.close(); }
-    }""")
-    label = page.locator(".parent-path-summary .pchart-badge-pill").inner_text()
-    counts = re.search(r"(\d+)\s*/\s*\d+", label)
-    require(counts, f"家长页缺少路线星数：{label}")
-    keys = ("learning", "captures", "dex", "path", "wordStats", "participation", "trainer", "balls", "energy")
-    return {**{key: saved.get(key) for key in keys}, "stars": int(counts[1])}
 
 
 def prepare(engine, directory, receipt_path):
@@ -146,43 +120,6 @@ def prepare(engine, directory, receipt_path):
     print(f"上一版基线已就绪：{previous['id']}，{len(completed)} 课、{len(saved['captures'])} 位伙伴、{saved['stars']} 颗星。")
 
 
-def play_minigame(page, responses):
-    page.get_by_role("button", name="返回", exact=True).click()
-    page.locator(".path-extra").get_by_role("button", name="小游戏").click()
-    page.locator(".practice-option").filter(has_text="听一听").click()
-    page.locator(".task-listen .practice-card").wait_for()
-    dismiss = page.locator(".task-listen .guide-dismiss")
-    if dismiss.is_visible():
-        dismiss.click()
-    page.locator(".task-listen .round-hear, .task-listen .replay").first.click()
-
-    # Match an actual completed English utterance to its byte range in a real fetched recording pack.
-    recordings = {}
-    indexes, packs = {}, {}
-    deadline = time.monotonic() + 45
-    while time.monotonic() < deadline:
-        while responses:
-            response = responses.pop(0)
-            path = urlsplit(response.url).path
-            if path.startswith("/voice-online/index/"):
-                indexes.update(response.json())
-            elif path.startswith("/voice-online/packs/"):
-                packs[Path(path).name] = response.body()
-        for key, entry in list(indexes.items()):
-            pack, offset, length = entry[:3]
-            if pack in packs:
-                if key.startswith(("en|", "en~slow|")):
-                    data = packs[pack][offset:offset + length]
-                    if len(data) == length:
-                        recordings[hashlib.sha256(data).hexdigest()] = key
-                del indexes[key]
-        for event in page.evaluate("() => window.__releaseVoiceEvents"):
-            if event["digest"] in recordings:
-                return {**event, "line": recordings[event["digest"]]}
-        page.wait_for_timeout(150)
-    raise RuntimeError("点播后没有完整播出与线上配音包匹配的英文录音。")
-
-
 def open_cached_previous(context, page, baseline):
     context.set_offline(True)
     page.goto(baseline["origin"], wait_until="domcontentloaded")
@@ -191,12 +128,7 @@ def open_cached_previous(context, page, baseline):
     require(page.evaluate("() => !!navigator.serviceWorker.controller"), "断网重开时旧版缓存未接管页面。")
 
 
-def verify_attempt(engine, directory, attempt, baseline, navigations, errors):
-    api = engine.request.new_context()
-    try:
-        wait_for_candidate(api, baseline)
-    finally:
-        api.dispose()
+def verify_attempt(engine, directory, attempt, baseline, navigations, errors, activity):
     # Chrome consumes the old cache during the upgrade. Keep the baseline intact for a repeat run.
     with tempfile.TemporaryDirectory() as temp:
         profile = shutil.copytree(directory / "previous-profile", Path(temp) / "profile")
@@ -208,40 +140,75 @@ def verify_attempt(engine, directory, attempt, baseline, navigations, errors):
             page.on("response", lambda r: responses.append(r) if r.ok and "/voice-online/" in r.url else None)
             page.on("pageerror", lambda error: errors.append(str(error)))
             open_cached_previous(context, page, baseline)
-            context.set_offline(False)
+            expected = baseline["progress"]
+            details = {}
+            if activity == "returning":
+                context.set_offline(False)
+            else:
+                expected, details = play_pending(context, page, baseline, responses, activity, attempt)
+                write(attempt / "settled.json", {"progress": expected, **details})
             page.locator(f'script[src="{baseline["candidateEntry"]}"]').wait_for(state="attached", timeout=90000)
             page.locator(".start-go").wait_for()
             tried = page.evaluate("() => sessionStorage.getItem('pokepal-auto-update')")
             require(tried == baseline["candidate"]["id"] and
                     any(urlsplit(url).path in ("/release-entry", "/release-entry.html") for url in navigations),
                     "页面未通过自动更新入口打开本次发布。")
+            if details:
+                require(page.evaluate("() => sessionStorage.getItem('qa-return-to-path')") == details['oldDocument'],
+                        "自动换版早于返回学习路线。")
             page.locator(".start-go").press("Enter")
             open_parent(page)
             saved = progress(page)
             write(attempt / "after.json", saved)
             page.screenshot(path=attempt / "after.png")
-            differences = [key for key, value in baseline["progress"].items() if saved.get(key) != value]
+            differences = [key for key, value in expected.items() if saved.get(key) != value]
             require(not differences, f"升级前后存档不一致：{', '.join(differences)}")
-            voice = play_minigame(page, responses)
+            if details:
+                current = read_save(page)
+                day = details["settledDaily"]
+                if current["daily"]["date"] == day["date"]:
+                    require(daily_result(current) == day, "本局结算的当日进度在升级后改变。")
+                else:
+                    require(any(row["date"] == day["date"] and row["tasksCompleted"] == day["tasksCompleted"]
+                                for row in current["history"]), "跨日后找不到本局结算当天的完成次数。")
+                voice = details.get("voice")
+            else:
+                voice = play_minigame(page, responses)
             require(not errors, f"页面脚本报错：{errors}")
-            page.screenshot(path=attempt / "minigame.png")
-    write(attempt / "passed.json", dict(previous=baseline["previous"], candidate=baseline["candidate"],
-                                        courses=sum(bool(unit.get("completedAt")) for unit in saved["learning"]["units"].values()),
-                                        records=len(saved["learning"]["records"]), stars=saved["stars"],
-                                        partners=[c["id"] for c in saved["captures"]], voice=voice,
-                                        navigation=navigations))
-    print(f"自动更新与旧存档核对通过，小游戏播放了 {voice['line']}。")
+            if activity == "returning":
+                page.screenshot(path=attempt / "minigame.png")
+    return dict(previous=baseline["previous"], candidate=baseline["candidate"],
+                courses=sum(bool(unit.get("completedAt")) for unit in saved["learning"]["units"].values()),
+                records=len(saved["learning"]["records"]), stars=saved["stars"],
+                partners=[c["id"] for c in saved["captures"]], voice=voice,
+                navigation=navigations, activity=activity, details=details)
 
 
 def verify(engine, directory):
     baseline = read(directory / "baseline.json")
     attempt = Path(tempfile.mkdtemp(prefix="verify-", dir=directory))
     print(f"本次验收结果：{attempt}", flush=True)
-    navigations, errors = [], []
+    activity = "等待上线"
+    navigations, errors, reports = [], [], {}
     try:
-        verify_attempt(engine, directory, attempt, baseline, navigations, errors)
+        api = engine.request.new_context()
+        try:
+            wait_for_candidate(api, baseline)
+        finally:
+            api.dispose()
+        for activity, label in (("returning", "重新打开"), ("practice", "小游戏中更新"), ("review", "复习中更新")):
+            target = attempt if activity == "returning" else attempt / activity
+            target.mkdir(exist_ok=True)
+            navigations, errors = [], []
+            result = verify_attempt(engine, directory, target, baseline, navigations, errors, activity)
+            reports[activity] = result
+            if activity != "returning":
+                write(target / "passed.json", result)
+            print(f"{label}验收通过，升级后有 {result['stars']} 颗星。", flush=True)
+        # Keep the original summary fields. A release passes only after all journeys finish.
+        write(attempt / "passed.json", {**reports["returning"], "scenarios": reports})
     except Exception as error:
-        write(attempt / "failure.json", dict(error=str(error), navigation=navigations, pageErrors=errors))
+        write(attempt / "failure.json", dict(activity=activity, error=str(error), navigation=navigations, pageErrors=errors))
         raise
 
 

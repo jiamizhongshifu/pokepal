@@ -25,6 +25,21 @@
     return result;
   };
 
+  const interrupted = new WeakSet();
+  const disconnect = AudioNode.prototype.disconnect;
+  AudioNode.prototype.disconnect = function (...args) {
+    const result = disconnect.apply(this, args);
+    if (output.has(this) && (!args.length || args[0] === this.context.destination || typeof args[0] === 'number')) {
+      output.delete(this);
+      interrupted.add(this);
+    }
+    return result;
+  };
+  const stop = AudioBufferSourceNode.prototype.stop;
+  AudioBufferSourceNode.prototype.stop = function (...args) {
+    interrupted.add(this);
+    return stop.apply(this, args);
+  };
   const start = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...args) {
     const result = start.apply(this, args);
@@ -33,13 +48,23 @@
     const data = this.buffer.getChannelData(0);
     let peak = 0;
     for (let i = 0; i < data.length; i += 16) peak = Math.max(peak, Math.abs(data[i]));
+    const started = performance.now();
     const began = this.context.currentTime;
     const seconds = this.buffer.duration / this.playbackRate.value;
     const running = this.context.state === 'running';
+    const stateChanged = () => {
+      if (this.context.state !== 'running') interrupted.add(this);
+    };
+    this.context.addEventListener('statechange', stateChanged);
+    window.dispatchEvent(new CustomEvent('qa-prompt-start', {detail: {seconds}}));
     this.addEventListener('ended', async () => {
+      this.context.removeEventListener('statechange', stateChanged);
       const elapsed = this.context.currentTime - began;
-      if (running && peak > .001 && seconds > .15 && elapsed >= seconds * .9) {
-        events.push({digest: await buffers.get(this.buffer), seconds, elapsed, peak});
+      const ended = performance.now();
+      const delivered = window.__releaseTiming?.delivered;
+      if (!interrupted.has(this) && running && peak > .001 && seconds > .15 && elapsed + .04 >= seconds) {
+        events.push({digest: await buffers.get(this.buffer), seconds, elapsed, peak, started, ended,
+          duringUpdate: started <= delivered && delivered < ended});
       }
     }, {once: true});
     return result;

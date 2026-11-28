@@ -31,4 +31,4 @@ const kept = '.build/online-previous-production-current';
 rmSync(kept, {recursive: true, force: true});
 cpSync('dist-online', kept, {recursive: true});
 run('python3', ['scripts/online/upgrade/check.py', 'verify', evidence]);
-console.log('线上旧存档升级和小游戏配音验收通过。');
+console.log('线上验收通过：旧存档可升级，小游戏配音完整，回到学习路线换版后保留本局进度和复习星星。');
